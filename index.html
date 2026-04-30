@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My 3D Game</title>
+  <style>
+    body { margin: 0; overflow: hidden; }
+  </style>
+</head>
+<body>
+<script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+<script>
+
+let scene = new THREE.Scene();
+scene.background = new THREE.Color(0x87ceeb);
+
+let camera = new THREE.PerspectiveCamera(
+  75,
+  window.innerWidth / window.innerHeight,
+  0.1,
+  1000
+);
+camera.position.set(0, 3, 5);
+
+let renderer = new THREE.WebGLRenderer();
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.body.appendChild(renderer.domElement);
+
+let groundGeometry = new THREE.BoxGeometry(20, 1, 20);
+let groundMaterial = new THREE.MeshBasicMaterial({ color: 0x00aa00 });
+let ground = new THREE.Mesh(groundGeometry, groundMaterial);
+ground.position.y = -1;
+scene.add(ground);
+
+let cubeGeometry = new THREE.BoxGeometry(1, 1, 1);
+let cubeMaterial = new THREE.MeshBasicMaterial({ color: 0xff0000 });
+let cube = new THREE.Mesh(cubeGeometry, cubeMaterial);
+scene.add(cube);
+
+let keys = {};
+window.addEventListener("keydown", e => keys[e.key] = true);
+window.addEventListener("keyup", e => keys[e.key] = false);
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  if (keys["w"]) cube.position.z -= 0.1;
+  if (keys["s"]) cube.position.z += 0.1;
+  if (keys["a"]) cube.position.x -= 0.1;
+  if (keys["d"]) cube.position.x += 0.1;
+
+  camera.position.x = cube.position.x;
+  camera.position.z = cube.position.z + 5;
+  camera.lookAt(cube.position);
+
+  renderer.render(scene, camera);
+}
+
+animate();
+
+</script>
+</body>
+</html>
